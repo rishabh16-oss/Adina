@@ -36,6 +36,9 @@ export default async function AdminDashboardLayout({
     { label: "Blog Posts", href: "/admin/blog", icon: BookOpen },
     { label: "FAQs", href: "/admin/faqs", icon: HelpCircle },
     { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },
+    ...(session.role === "SUPER_ADMIN"
+      ? [{ label: "Staff & Users", href: "/admin/users", icon: Users }]
+      : []),
     { label: "Site Settings", href: "/admin/settings", icon: Settings },
   ];
 
