@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: adina_solar_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: adina
+      POSTGRES_PASSWORD: adina_dev_password
+      POSTGRES_DB: adina_solar
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adina -d adina_solar"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
